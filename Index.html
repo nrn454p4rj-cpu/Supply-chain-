@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار مبادئ إدارة الأعمال | سلاسل الإمداد واللوجستيات</title>
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- تحميل خط Cairo العربي الاحترافي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            brand: {
+              teal: '#0d9488',
+              tealLight: '#14b8a6',
+              blue: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* حركات ناعمة للانتقال بين الشاشات */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    /* شريط دائري للنتيجة */
+    .progress-ring__circle {
+      transition: stroke-dashoffset 1s ease-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي -->
+  <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <button onclick="goHome()" class="flex items-center gap-3 text-right hover:opacity-90 transition cursor-pointer">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-teal to-sky-500 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight">اختبار مبادئ إدارة الأعمال</h1>
+          <p class="text-xs text-teal-300 font-semibold">تخصص سلاسل الإمداد واللوجستيات</p>
+        </div>
+      </button>
+
+      <button id="header-home-btn" onclick="goHome()" class="hidden text-xs sm:text-sm bg-navy-800 hover:bg-navy-700 border border-slate-600 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- 1. الشاشة الرئيسية -->
+    <section id="home-screen" class="animate-fade-up">
+      <!-- بطاقة الترحيب -->
+      <div class="bg-gradient-to-l from-navy-900 via-brand-blue to-navy-800 text-white rounded-3xl p-6 sm:p-10 shadow-xl mb-8 relative overflow-hidden">
+        <div class="absolute -left-16 -top-16 w-56 h-56 rounded-full bg-brand-teal/20 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="inline-block bg-teal-500/20 text-teal-200 border border-teal-400/30 text-xs font-bold px-3 py-1 rounded-full mb-3">
+              منصة المراجعة والاختبار الشاملة • 7 فصول دراسية
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-3 leading-snug">
+              اختبر معلوماتك في مبادئ إدارة الأعمال
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              بنك أسئلة دقيق مستخرج بالكامل من ملفات المنهج السبعة مع تصحيح فوري وشرح مبسط لكل سؤال. اختر اختباراً شاملاً أو ركّز على فصل محدد.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2 shrink-0 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center min-w-[140px]">
+            <span class="text-3xl font-extrabold text-teal-300" id="total-questions-count">42</span>
+            <span class="text-xs text-slate-200 font-semibold">سؤالاً متنوعاً</span>
+          </div>
+        </div>
+
+        <!-- زر الاختبار الشامل -->
+        <div class="relative z-10 mt-6 flex flex-wrap gap-3">
+          <button onclick="startQuiz('all')" class="w-full sm:w-auto bg-brand-teal hover:bg-teal-500 active:scale-[0.98] text-white font-bold px-7 py-3.5 rounded-2xl shadow-lg shadow-teal-900/30 transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>ابدأ الاختبار الشامل (عشوائي من جميع الفصول)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- عنوان اختيار الفصول -->
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-brand-teal rounded-full inline-block"></span>
+          <span>أو اختر فصلاً محدداً للمراجعة</span>
+        </h3>
+        <span class="text-xs sm:text-sm text-slate-500 font-semibold">6 أسئلة لكل فصل</span>
+      </div>
+
+      <!-- شبكة بطاقات الفصول السبعة -->
+      <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- تُبنى ديناميكياً بواسطة JavaScript -->
+      </div>
+    </section>
+
+    <!-- 2. شاشة الاختبار -->
+    <section id="quiz-screen" class="hidden max-w-3xl mx-auto">
+      <!-- معلومات التقدم -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="quiz-chapter-badge" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-blue bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">
+            الفصل
+          </span>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+            <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-100">
+              صحيح: <span id="live-correct">0</span>
+            </span>
+            <span class="text-navy-800 bg-slate-100 px-2.5 py-1 rounded-lg">
+              السؤال <span id="current-q-num">1</span> من <span id="total-q-num">6</span>
+            </span>
+          </div>
+        </div>
+        <!-- شريط التقدم -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-teal to-sky-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال -->
+      <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200 animate-fade-up">
+        <h2 id="question-text" class="text-lg sm:text-2xl font-extrabold text-navy-900 leading-relaxed mb-6">
+          نص السؤال
+        </h2>
+
+        <!-- الخيارات -->
+        <div id="options-container" class="flex flex-col gap-3">
+          <!-- تُبنى ديناميكياً -->
+        </div>
+
+        <!-- مربع الشرح والتوضيح -->
+        <div id="explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border transition-all animate-fade-up">
+          <div class="flex items-start gap-3">
+            <div id="explanation-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"></div>
+            <div>
+              <h4 id="explanation-title" class="font-extrabold text-sm sm:text-base mb-1"></h4>
+              <p id="explanation-text" class="text-xs sm:text-sm leading-relaxed text-slate-700"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم السفلية -->
+        <div class="mt-6 flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button onclick="goHome()" class="text-sm font-bold text-slate-500 hover:text-navy-800 px-3 py-2 rounded-xl transition cursor-pointer">
+            إنهاء والعودة
+          </button>
+          <button id="next-btn" onclick="nextQuestion()" class="hidden bg-navy-900 hover:bg-brand-blue active:scale-[0.98] text-white font-bold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+            <span id="next-btn-text">السؤال التالي</span>
+            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. شاشة النتيجة النهائية -->
+    <section id="result-screen" class="hidden max-w-2xl mx-auto animate-fade-up">
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200 text-center">
+        <span id="result-chapter-name" class="inline-block text-xs sm:text-sm font-bold text-brand-teal bg-teal-50 border border-teal-100 px-4 py-1 rounded-full mb-4">
+          نتيجة الاختبار
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-6">
+          أكملت الاختبار بنجاح!
+        </h2>
+
+        <!-- المؤشر الدائري للنسبة المئوية -->
+        <div class="relative w-44 h-44 mx-auto mb-6 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="10" />
+            <circle
+              id="result-circle"
+              class="progress-ring__circle"
+              cx="60"
+              cy="60"
+              r="52"
+              fill="none"
+              stroke="#0d9488"
+              stroke-width="10"
+              stroke-linecap="round"
+              stroke-dasharray="326.73"
+              stroke-dashoffset="326.73"
+            />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="result-percentage" class="text-3xl font-extrabold text-navy-900">0%</span>
+            <span id="result-score-text" class="text-sm font-bold text-slate-500 mt-0.5">0 / 0</span>
+          </div>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto mb-6">
+          <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
+            <span class="block text-xs text-emerald-700 font-semibold">إجابات صحيحة</span>
+            <span id="stat-correct" class="text-xl font-extrabold text-emerald-800">0</span>
+          </div>
+          <div class="bg-rose-50 border border-rose-100 rounded-2xl p-3">
+            <span class="block text-xs text-rose-700 font-semibold">إجابات خاطئة</span>
+            <span id="stat-wrong" class="text-xl font-extrabold text-rose-800">0</span>
+          </div>
+        </div>
+
+        <!-- العبارة التشجيعية -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-8">
+          <p id="result-message" class="text-sm sm:text-base font-bold text-navy-800 leading-relaxed"></p>
+        </div>
+
+        <!-- أزرار الإجراءات -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="restartCurrentQuiz()" class="w-full sm:w-auto bg-brand-teal hover:bg-teal-600 text-white font-bold px-7 py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>إعادة الاختبار</span>
+          </button>
+          <button onclick="goHome()" class="w-full sm:w-auto bg-navy-900 hover:bg-navy-800 text-white font-bold px-7 py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>العودة لاختيار فصل آخر</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="text-center py-5 text-xs text-slate-500 border-t border-slate-200 bg-white">
+    منصة مراجعة تفاعلية لمادة مبادئ إدارة الأعمال • تخصص سلاسل الإمداد واللوجستيات
+  </footer>
+
+  <script>
+    // تعريف الفصول السبعة مع أيقوناتها ووصفها المختصر
+    const chapters = [
+      {
+        id: 'ch1',
+        number: 'الفصل الأول',
+        title: 'الإدارة وماهيتها',
+        desc: 'تعريف الإدارة، أهدافها، وظائفها الخمس، مستوياتها، ومدارس الفكر الإداري.',
+        color: 'from-blue-600 to-navy-900'
+      },
+      {
+        id: 'ch2',
+        number: 'الفصل الثاني',
+        title: 'التخطيط',
+        desc: 'مفهوم التخطيط، أنواعه، مستوياته، الفروض التخطيطية، ومراحل إعداد الخطة.',
+        color: 'from-teal-600 to-emerald-800'
+      },
+      {
+        id: 'ch3',
+        number: 'الفصل الثالث',
+        title: 'التنظيم',
+        desc: 'مبادئ التنظيم، الهياكل التنظيمية، السلطة والمسؤولية، والتفويض واللامركزية.',
+        color: 'from-indigo-600 to-blue-900'
+      },
+      {
+        id: 'ch4',
+        number: 'الفصل الرابع',
+        title: 'التوجيه',
+        desc: 'مصادر قوة القيادة، أنواعها، نظرية ليكرت، الشبكة الإدارية، والنظرية الظرفية.',
+        color: 'from-cyan-600 to-teal-800'
+      },
+      {
+        id: 'ch7',
+        number: 'الفصل السابع',
+        title: 'الرقابة الإدارية',
+        desc: 'الرقابة الداخلية والخارجية، السابقة واللاحقة، خطواتها، ومعايير الأداء وخصائصها.',
+        color: 'from-sky-600 to-blue-900'
+      },
+      {
+        id: 'ch8',
+        number: 'الفصل الثامن',
+        title: 'اتخاذ القرارات',
+        desc: 'درجات التأكد، مراحل اتخاذ القرار، المشكلة الظاهرية والحقيقية، وعوائق القرار.',
+        color: 'from-slate-700 to-navy-900'
+      },
+      {
+        id: 'ch9',
+        number: 'الفصل التاسع',
+        title: 'وظائف منشآت الأعمال',
+        desc: 'الموارد البشرية، التسويق، الإنتاج، المالية، المشتريات والمخازن، وإدارة المعلومات.',
+        color: 'from-teal-700 to-cyan-900'
+      }
+    ];
+
+    // بنك الأسئلة الكامل (42 سؤالاً = 6 أسئلة لكل فصل)
+    const questionBank = [
+      // --- الفصل الأول: الإدارة وماهيتها (6 أسئلة) ---
+      {
+        chapterId: 'ch1',
+        chapterName: 'الفصل الأول: الإدارة وماهيتها',
+        question: 'من عرّف الإدارة بأنها "فن الحصول على أقصى النتائج بأقل جهد، حتى يمكن تحقيق أقصى رواج وسعادة لكل من صاحب العمل والعاملين"؟',
+        options: ['جون مي', 'هنري فايول', 'فريدريك تايلور', 'ماكس فيبر'],
+        correct: 0,
+        explanation: 'عرّف "جون مي" الإدارة بأنها فن الحصول على أقصى النتائج بأقل جهد مع تحقيق السعادة لصاحب العمل والعاملين وتقديم أفضل خدمة للمجتمع.'
+      },
+      {
+        chapterId: 'ch1',
+        chapterName: 'الفصل الأول: الإدارة وماهيتها',
+        question: 'أي مما يلي ليس من وظائف عملية الإدارة الخمس؟',
+        options: ['التسويق', 'التخطيط', 'التنظيم', 'التوجيه'],
+        correct: 0,
+        explanation: 'وظائف عملية الإدارة الخمس هي: التخطيط، التنظيم، التوظيف، التوجيه، والتحكم. أما التسويق فهو من وظائف منشآت الأعمال.'
+      },
+      {
+        chapterId: 'ch1',
+        chapterName: 'الفصل الأول: الإدارة وماهيتها',
+        question: 'ما المستوى الإداري المسؤول عن وضع السياسات العامة والخطط الاستراتيجية بعيدة المدى؟',
+        options: ['الإدارة العليا', 'الإدارة الوسطى', 'الإدارة الدنيا', 'الإدارة التشغيلية'],
+        correct: 0,
+        explanation: 'الإدارة العليا تقع في قمة الهرم الإداري وتضم رئيس مجلس الإدارة والمدير العام، ومهمتها وضع السياسات العامة والخطط الاستراتيجية بعيدة المدى.'
+      },
+      {
+        chapterId: 'ch1',
+        chapterName: 'الفصل الأول: الإدارة وماهيتها',
+        question: 'من هو رائد مدرسة الإدارة العلمية وصاحب دراسة الحركة والزمن؟',
+        options: ['فريدريك تايلور', 'إلتون مايو', 'دوجلاس ماكجريجور', 'هنري فايول'],
+        correct: 0,
+        explanation: 'فريدريك تايلور هو رائد الإدارة العلمية (صاحب كتاب مبادئ الإدارة العلمية)، ومن أبرز إسهاماته تحليل خطوات العمل واستخدام دراسة الحركة والزمن.'
+      },
+      {
+        chapterId: 'ch1',
+        chapterName: 'الفصل الأول: الإدارة وماهيتها',
+        question: 'أي عالم ارتبطت باسمه البيروقراطية الإدارية؟',
+        options: ['ماكس فيبر', 'جون مي', 'شستر برنارد', 'إلتون مايو'],
+        correct: 0,
+        explanation: 'ترتبط البيروقراطية الإدارية باسم العالم الألماني ماكس فيبر، الذي طوّر مفهومها بهدف توفير الحد الأعلى من الكفاية.'
+      },
+      {
+        chapterId: 'ch1',
+        chapterName: 'الفصل الأول: الإدارة وماهيتها',
+        question: 'من هو صاحب نظرية (X) ونظرية (Y) في المدخل السلوكي؟',
+        options: ['دوجلاس ماكجريجور', 'إلتون مايو', 'فريدريك تايلور', 'ماكس فيبر'],
+        correct: 0,
+        explanation: 'قدّم دوجلاس ماكجريجور نظريتي (X) و(Y) متأثراً بدراسات هاوثورن في كتابه "الجانب الإنساني للمنشأة".'
+      },
+
+      // --- الفصل الثاني: التخطيط (6 أسئلة) ---
+      {
+        chapterId: 'ch2',
+        chapterName: 'الفصل الثاني: التخطيط',
+        question: 'من عرّف التخطيط بأنه "عملية التنبؤ بما سيكون عليه المستقبل مع الاستعداد لهذا المستقبل"؟',
+        options: ['هنري فايول', 'داروين', 'هايمان وسكوت', 'فريدريك تايلور'],
+        correct: 0,
+        explanation: 'عرّف هنري فايول التخطيط بأنه عملية التنبؤ بما سيكون عليه المستقبل مع الاستعداد لهذا المستقبل.'
+      },
+      {
+        chapterId: 'ch2',
+        chapterName: 'الفصل الثاني: التخطيط',
+        question: 'ما الفترة الزمنية الأكثر شيوعاً للتخطيط طويل الأجل؟',
+        options: ['من 3 إلى 5 سنوات', 'أقل من سنة واحدة', 'سنة واحدة فقط', 'من شهر إلى 6 أشهر'],
+        correct: 0,
+        explanation: 'رغم اختلاف الفترة بين الشركات، فإن الفترة الأكثر شيوعاً للتخطيط طويل الأجل هي من 3 إلى 5 سنوات.'
+      },
+      {
+        chapterId: 'ch2',
+        chapterName: 'الفصل الثاني: التخطيط',
+        question: 'ما نوع التخطيط الذي تمارسه الإدارة الوسطى ويركز على خطط الإنتاج والتسويق والمالية؟',
+        options: ['التخطيط التكتيكي', 'التخطيط الاستراتيجي', 'التخطيط التشغيلي', 'التخطيط القومي'],
+        correct: 0,
+        explanation: 'التخطيط التكتيكي تقوم به الإدارة الوسطى ويركز على المهام وبرامج الإنتاج والاحتياجات المالية والبشرية للأقسام الوظيفية.'
+      },
+      {
+        chapterId: 'ch2',
+        chapterName: 'الفصل الثاني: التخطيط',
+        question: 'أي مما يلي يُعد من الخطط فريدة الاستعمال (محددة الاستعمال)؟',
+        options: ['البرامج والمشاريع والميزانية التقديرية', 'السياسات العامة الثابتة', 'الإجراءات الروتينية المستمرة', 'القواعد الدائمة للمنظمة'],
+        correct: 0,
+        explanation: 'الخطط فريدة الاستعمال توضع لمواجهة حالة معينة وتنتهي بانتهاء الظرف، ومن أمثلتها: البرامج، المشاريع، والميزانية التقديرية.'
+      },
+      {
+        chapterId: 'ch2',
+        chapterName: 'الفصل الثاني: التخطيط',
+        question: 'ما هي المرحلة الأولى من مراحل إعداد الخطة؟',
+        options: ['التعرف على الوضع الحالي', 'تحديد البدائل', 'تقييم البدائل', 'اختيار البديل الأفضل'],
+        correct: 0,
+        explanation: 'تبدأ مراحل إعداد الخطة بـ "التعرف على الوضع الحالي" لمعرفة نقاط القوة والضعف ودراسة البيئة الخارجية.'
+      },
+      {
+        chapterId: 'ch2',
+        chapterName: 'الفصل الثاني: التخطيط',
+        question: 'أي مما يلي يُعد مثالاً على "فروض تخطيطية خارجية لا يمكن السيطرة عليها"؟',
+        options: ['النمو السكاني ومستويات الأسعار', 'سياسات وبرامج الإنتاج', 'اختيار موقع المصنع', 'جودة المنتج والكفاءة التشغيلية'],
+        correct: 0,
+        explanation: 'النمو السكاني، مستويات الأسعار، والبيئة السياسية تُصنف ضمن الفروض الخارجية التي لا يمكن للمنظمة السيطرة عليها.'
+      },
+
+      // --- الفصل الثالث: التنظيم (6 أسئلة) ---
+      {
+        chapterId: 'ch3',
+        chapterName: 'الفصل الثالث: التنظيم',
+        question: 'المبدأ الذي ينص على أن "يتلقى المرؤوسون الأوامر والتوجيهات من رئيس واحد" هو:',
+        options: ['وحدة الرئاسة', 'نطاق الإشراف', 'تفويض السلطة', 'المرونة'],
+        correct: 0,
+        explanation: 'مبدأ وحدة الرئاسة يعني تلقي الأوامر من رئيس واحد فقط، مما يحدد المسؤولية ويضمن التنسيق وعدم تضارب التوجيهات.'
+      },
+      {
+        chapterId: 'ch3',
+        chapterName: 'الفصل الثالث: التنظيم',
+        question: 'عند تفويض السلطة من الرئيس إلى المرؤوس، ماذا يحدث للمسؤولية؟',
+        options: ['لا تُفوَّض، بل يتحملها الرئيس ولا يتهرب منها', 'تنتقل بالكامل للمرؤوس ويُعفى الرئيس', 'تُسقط عن الطرفين تماماً', 'تنتقل للإدارة العليا فقط'],
+        correct: 0,
+        explanation: 'قاعدة أساسية في التنظيم: السلطة تُفوَّض، ولكن المسؤولية لا تُفوَّض؛ فلا يعفى المدير من مسؤوليته تجاه أعمال من يفوّضهم.'
+      },
+      {
+        chapterId: 'ch3',
+        chapterName: 'الفصل الثالث: التنظيم',
+        question: 'من هو صاحب "نظرية قبول السلطة" التي تنص على أن المدير يستمد سلطته من قبول مرؤوسيه؟',
+        options: ['شستر برنارد', 'جيمس موني', 'ريتشارد هودجتس', 'نيومان'],
+        correct: 0,
+        explanation: 'صاحب نظرية قبول السلطة هو شستر برنارد، ويرى أن المدير لا يكتسب السلطة فعلياً ما لم يقبلها وينفذها المرؤوسون.'
+      },
+      {
+        chapterId: 'ch3',
+        chapterName: 'الفصل الثالث: التنظيم',
+        question: 'أي نوع من السلطة يقدم النصح والشورى والمعلومات دون حق إصدار الأوامر؟',
+        options: ['السلطة الاستشارية', 'السلطة التنفيذية', 'السلطة الوظيفية', 'السلطة المطلقة'],
+        correct: 0,
+        explanation: 'السلطة الاستشارية تقتصر على تقديم النصح والمشورة والمعلومات لصانع القرار دون حق إصدار الأوامر أو الرقابة المباشرة.'
+      },
+      {
+        chapterId: 'ch3',
+        chapterName: 'الفصل الثالث: التنظيم',
+        question: 'البناء التنظيمي الذي يوزع الأعمال وفقاً للعملية التصنيعية (مثل الغزل، النسيج، الصباغة) هو:',
+        options: ['البناء حسب العمليات', 'البناء الوظيفي', 'البناء حسب العملاء', 'التنظيم حسب المنطقة الجغرافية'],
+        correct: 0,
+        explanation: 'في البناء حسب العمليات تُوزّع الأعمال وفق العملية التصنيعية للاستفادة من التخصص التقني للآلات والأيدي العاملة.'
+      },
+      {
+        chapterId: 'ch3',
+        chapterName: 'الفصل الثالث: التنظيم',
+        question: 'الشكل التنظيمي الذي تلتف فيه الإدارات والأقسام حول المدير العام الذي يمثل المركز هو:',
+        options: ['الشكل الدائري', 'الشكل الهرمي', 'الشكل الأفقي', 'الشكل العمودي'],
+        correct: 0,
+        explanation: 'في الشكل الدائري تلتف الإدارات حول المدير العام في المركز، وكلما اقترب المنصب من المركز زادت أهميته.'
+      },
+
+      // --- الفصل الرابع: التوجيه (6 أسئلة) ---
+      {
+        chapterId: 'ch4',
+        chapterName: 'الفصل الرابع: التوجيه',
+        question: 'أي من التالي يُعد من مصادر قوة القيادة المستمد من إدراك المرؤوس لقدرة القائد على العقاب والتأنيب؟',
+        options: ['قوة الإكراه والجبر', 'القوة الشرعية', 'قوة الخبرة', 'قوة الإعجاب'],
+        correct: 0,
+        explanation: 'قوة الإكراه والجبر تُستمد من إدراك المرؤوس أن القائد يمتلك القدرة على التأنيب والعقاب المادي أو المعنوي عند التقصير.'
+      },
+      {
+        chapterId: 'ch4',
+        chapterName: 'الفصل الرابع: التوجيه',
+        question: 'ما الفرق الجوهري بين القائد الأوتوقراطي والقائد الديكتاتوري؟',
+        options: ['الأوتوقراطي نشيط وفعال وليس متسلطاً بالتهديد', 'الأوتوقراطي لا يملك أي سلطة رسمية', 'الديكتاتوري يشارك العاملين في صنع القرار', 'لا يوجد أي فرق بينهما في المنهج'],
+        correct: 0,
+        explanation: 'يعتمد القائد الأوتوقراطي على سلطته الرسمية وحزمه وتحديد الواجبات بدقة، ويختلف عن الديكتاتوري بأنه نشيط وفعال وليس متسلطاً بالتهديد والإجبار.'
+      },
+      {
+        chapterId: 'ch4',
+        chapterName: 'الفصل الرابع: التوجيه',
+        question: 'حسب نظرية الشبكة الإدارية لبليك وموتون، ما هو أفضل نمط للقيادة؟',
+        options: ['نمط القائد المشارك (9-9)', 'نمط القائد الإنساني (1-9)', 'نمط القائد المعتدل (5-5)', 'نمط القائد المهتم بالإنتاج (9-1)'],
+        correct: 0,
+        explanation: 'نمط القائد المشارك (9-9) هو الأفضل لأنه يوجه أقصى اهتمامه للأفراد والعمل معاً مع خلق روح الفريق.'
+      },
+      {
+        chapterId: 'ch4',
+        chapterName: 'الفصل الرابع: التوجيه',
+        question: 'أي نمط في الشبكة الإدارية يهتم بالأفراد والعلاقات الطيبة على حساب العمل (1-9)؟',
+        options: ['نمط القائد الإنساني', 'نمط القائد السلبي', 'نمط القائد المعتدل', 'نمط القائد المهتم بالإنتاج'],
+        correct: 0,
+        explanation: 'نمط القائد الإنساني (1-9) يركز على حاجات الأفراد وتنمية العلاقات الطيبة في جو من الصداقة والاطمئنان أكثر من اهتمامه بالإنتاج.'
+      },
+      {
+        chapterId: 'ch4',
+        chapterName: 'الفصل الرابع: التوجيه',
+        question: 'في نظرية ليكرت، النظام الذي يثق بمرؤوسيه ويسمح بالمشاركة الكاملة في صنع القرار هو:',
+        options: ['النظام الديموقراطي بالمشاركة', 'النظام التسلطي الاستغلالي', 'النظام التسلطي العادل', 'النظام الديموقراطي الاستشاري'],
+        correct: 0,
+        explanation: 'في النظام الديموقراطي بالمشاركة يثق القائد بمرؤوسيه ويسمح لهم بالمشاركة الكاملة وتُتخذ القرارات بالإجماع أو الأغلبية.'
+      },
+      {
+        chapterId: 'ch4',
+        chapterName: 'الفصل الرابع: التوجيه',
+        question: 'تُعبّر النظرية الظرفية (الموقفية) لفعالية القيادة عن العلاقة بأن القيادة الناجحة دالة في:',
+        options: ['القائد والتابع والموقف', 'الصفات الموروثة فقط', 'قوة العقاب والمكافأة فقط', 'الهيكل التنظيمي وحده'],
+        correct: 0,
+        explanation: 'المعادلة في النظرية الظرفية هي: ق ن = و (ق، ت، م)، أي أن القيادة الناجحة دالة في القائد والتابع والموقف معاً.'
+      },
+
+      // --- الفصل السابع: الرقابة الإدارية (6 أسئلة) ---
+      {
+        chapterId: 'ch7',
+        chapterName: 'الفصل السابع: الرقابة الإدارية',
+        question: 'ما هي الرقابة التي تُعرف بالرقابة المانعة أو الوقائية وتتم قبل التنفيذ؟',
+        options: ['الرقابة السابقة', 'الرقابة اللاحقة', 'الرقابة التقويمية', 'الرقابة التصحيحية'],
+        correct: 0,
+        explanation: 'تُعرف الرقابة السابقة بالرقابة المانعة أو الوقائية، وتهدف لمنع الأخطاء قبل وقوعها وضمان الالتزام بالأنظمة والتعليمات.'
+      },
+      {
+        chapterId: 'ch7',
+        chapterName: 'الفصل السابع: الرقابة الإدارية',
+        question: 'ما هي الخطوة الأولى من خطوات الرقابة الأساسية؟',
+        options: ['وضع المعايير', 'قياس الأداء الفعلي', 'اتخاذ الإجراءات التصحيحية', 'معاقبة المقصرين'],
+        correct: 0,
+        explanation: 'خطوات الرقابة الثلاث هي: أولاً وضع المعايير، ثانياً قياس الأداء الفعلي ومقارنته بالمعياري، ثالثاً اتخاذ الإجراءات التصحيحية.'
+      },
+      {
+        chapterId: 'ch7',
+        chapterName: 'الفصل السابع: الرقابة الإدارية',
+        question: '"الولاء للمشروع، والعمل بروح الفريق، والمظهر النظيف" تُعد أمثلة على:',
+        options: ['المعايير النوعية', 'المعايير الكمية', 'المعايير المالية', 'المعايير الإحصائية'],
+        correct: 0,
+        explanation: 'المعايير النوعية هي معايير شخصية يصعب التعبير عنها بأرقام مثل الولاء للمشروع والعمل بروح الفريق.'
+      },
+      {
+        chapterId: 'ch7',
+        chapterName: 'الفصل السابع: الرقابة الإدارية',
+        question: 'خاصية الرقابة التي تعني أن "تكلفة الرقابة يجب ألا تزيد عن عائدها" هي:',
+        options: ['الرقابة الاقتصادية', 'الرقابة المستمرة', 'الرقابة المرنة', 'توقع الأخطاء'],
+        correct: 0,
+        explanation: 'الرقابة الاقتصادية تعني ألا يبذل المدير جهداً وتكلفة عالية جداً لاكتشاف خطأ بسيط بحيث تفوق تكلفة الرقابة فائدتها.'
+      },
+      {
+        chapterId: 'ch7',
+        chapterName: 'الفصل السابع: الرقابة الإدارية',
+        question: 'الدعامة الرئيسية لكل أعمال الرقابة التي تمارسها وحدات الإدارة نفسها هي:',
+        options: ['الرقابة الداخلية (الذاتية)', 'الرقابة الخارجية', 'الرقابة اللاحقة فقط', 'رقابة ديوان المراقبة العامة'],
+        correct: 0,
+        explanation: 'الرقابة الداخلية (الذاتية) هي الدعامة الرئيسية للرقابة وتمارسها وحدات الإدارة نفسها على أنشطتها وأدائها أولاً بأول.'
+      },
+      {
+        chapterId: 'ch7',
+        chapterName: 'الفصل السابع: الرقابة الإدارية',
+        question: 'أي مما يلي يُعد مثالاً على "المعايير الكمية" في الرقابة الإدارية؟',
+        options: ['تكلفة الوحدة 10 ريال وزمن التسليم 48 ساعة', 'إظهار مشاعر إيجابية نحو المستهلك', 'الولاء والانتماء للمنظمة', 'روح التعاون بين الموظفين'],
+        correct: 0,
+        explanation: 'المعايير الكمية يمكن التعبير عنها في صورة رقمية واضحة مثل النقود، الوقت، النسب، الأوزان، والمسافة.'
+      },
+
+      // --- الفصل الثامن: اتخاذ القرارات (6 أسئلة) ---
+      {
+        chapterId: 'ch8',
+        chapterName: 'الفصل الثامن: اتخاذ القرارات',
+        question: 'القرارات التي يكون فيها نقص في التأكيد التام ولكن مع وجود احتمالات لكل حدث هي القرارات في حالة:',
+        options: ['المخاطرة', 'التأكد', 'عدم التأكد', 'اليقين الكامل'],
+        correct: 0,
+        explanation: 'في حالة المخاطرة ينقص التأكيد التام حول النتائج، لكن تتوفر لدى متخذ القرار احتمالات لكل حدث من الأحداث.'
+      },
+      {
+        chapterId: 'ch8',
+        chapterName: 'الفصل الثامن: اتخاذ القرارات',
+        question: 'أي مرحلة من مراحل اتخاذ القرارات تحتل 50% من الحل؟',
+        options: ['تحديد المشكلة', 'جمع المعلومات', 'تفسير المعلومات', 'تقييم القرار'],
+        correct: 0,
+        explanation: 'تحديد المشكلة هي أول مراحل اتخاذ القرارات وتحتل 50% من الحل، ويجب فيها التفريق بين المشكلة الظاهرية والحقيقية.'
+      },
+      {
+        chapterId: 'ch8',
+        chapterName: 'الفصل الثامن: اتخاذ القرارات',
+        question: '"كثرة تأخر الموظفين" في مثال المحاضرة تُعتبر:',
+        options: ['المشكلة الظاهرية', 'المشكلة الحقيقية', 'البديل الأفضل', 'العائق الفني'],
+        correct: 0,
+        explanation: 'كثرة تأخر الموظفين هي المشكلة الظاهرية التي تظهر على السطح، بينما المشكلة الحقيقية قد تكون خلافات بين الموظفين أو مع المشرفين.'
+      },
+      {
+        chapterId: 'ch8',
+        chapterName: 'الفصل الثامن: اتخاذ القرارات',
+        question: 'أي مما يلي يُعد من العوائق الخارجية لاتخاذ القرارات؟',
+        options: ['الرأي العام والدولة والمنافسون', 'العوائق المالية الداخلية', 'نقص الكفاءات البشرية بالمنظمة', 'الحاجة لآلات إنتاجية متقدمة'],
+        correct: 0,
+        explanation: 'العوائق الخارجية تشمل جهات المجتمع المؤثرة مثل الدولة، الرأي العام، المنافسين، المستهلكين، والموزعين.'
+      },
+      {
+        chapterId: 'ch8',
+        chapterName: 'الفصل الثامن: اتخاذ القرارات',
+        question: 'ما هو أسوأ قرار يمكن أن يتخذه المدير حسب ما ورد في الفصل؟',
+        options: ['أن يقرر عدم اتخاذ قرارات', 'أن يتخذ قراراً بالتشاور مع فريقه', 'أن يمنح نفسه وقتاً كافياً للدراسة', 'أن يضع نظاماً لمتابعة القرار'],
+        correct: 0,
+        explanation: 'اتخاذ القرارات هو العمل الأساسي للمدير، لذلك فإن أسوأ قرار يمكن أن يتخذه المدير هو التهرب و"أن يقرر عدم اتخاذ قرارات".'
+      },
+      {
+        chapterId: 'ch8',
+        chapterName: 'الفصل الثامن: اتخاذ القرارات',
+        question: 'عند جمع المعلومات والبيانات لاتخاذ القرار، ما العنصران اللذان يجب مراعاتهما؟',
+        options: ['ألا تكون التكاليف كبيرة جداً، والوقت المتاح', 'عدد المنافسين وحجم المبنى', 'رأي الموزعين وسعر السهم', 'عدد الفروع ونوع الهيكل التنظيمي'],
+        correct: 0,
+        explanation: 'عند جمع المعلومات يُراعى عنصران أساسيان: ألا تكون تكاليف الجمع كبيرة جداً، والالتزام بالوقت المتاح لاتخاذ القرار.'
+      },
+
+      // --- الفصل التاسع: وظائف منشآت الأعمال (6 أسئلة) ---
+      {
+        chapterId: 'ch9',
+        chapterName: 'الفصل التاسع: وظائف منشآت الأعمال',
+        question: 'الاختبارات التي تقيس سرعة الفرد في أداء العمل المعين وسلامة حركاته هي:',
+        options: ['اختبارات القدرة', 'اختبارات الذكاء', 'اختبارات الشخصية', 'اختبارات الميل للعمل'],
+        correct: 0,
+        explanation: 'اختبارات القدرة تقيس سرعة الفرد في أداء العمل المعين وسلامة الحركات التي يقوم بها.'
+      },
+      {
+        chapterId: 'ch9',
+        chapterName: 'الفصل التاسع: وظائف منشآت الأعمال',
+        question: 'نوع السلع الضرورية التي يرغب المستهلك في شرائها من أقرب مكان وبأقل مجهود هي:',
+        options: ['السلع سهلة المنال', 'سلع التسوق', 'السلع الخاصة', 'السلع الرأسمالية'],
+        correct: 0,
+        explanation: 'السلع سهلة المنال سلع ضرورية يشترى معظمها بكميات صغيرة من أقرب مكان وبأقل مجهود مع استعداد المستهلك لتبديل العلامة.'
+      },
+      {
+        chapterId: 'ch9',
+        chapterName: 'الفصل التاسع: وظائف منشآت الأعمال',
+        question: 'التصميم الداخلي للمصنع الذي تُجمع فيه الآلات المتشابهة في منطقة واحدة ويُفضل في الإنتاج المتغير هو:',
+        options: ['التصميم حسب العملية', 'التصميم حسب المنتج', 'التصميم المستمر', 'التصميم التسلسلي'],
+        correct: 0,
+        explanation: 'في التصميم حسب العملية تُجمع الآلات والمعدات المتشابهة في منطقة واحدة، ويُفضل في حالة الإنتاج المتغير المتنوع بكميات صغيرة.'
+      },
+      {
+        chapterId: 'ch9',
+        chapterName: 'الفصل التاسع: وظائف منشآت الأعمال',
+        question: 'الأموال اللازمة لتشغيل المنشأة كشراء المواد ودفع الأجور والإيجارات والصيانة تُسمى:',
+        options: ['رأس مال عامل', 'رأس مال ثابت', 'أصول طويلة الأجل', 'تمويل خارجي'],
+        correct: 0,
+        explanation: 'رأس المال العامل هو الأموال اللازمة لتشغيل المنشأة اليومي مثل شراء المواد الخام ودفع الأجور والإيجارات.'
+      },
+      {
+        chapterId: 'ch9',
+        chapterName: 'الفصل التاسع: وظائف منشآت الأعمال',
+        question: 'أي مما يلي يُعد من مصادر التمويل الداخلي للمنظمة؟',
+        options: ['الأرباح المحتجزة', 'القروض البنكية', 'إصدار السندات', 'طرح أسهم جديدة'],
+        correct: 0,
+        explanation: 'التمويل الداخلي يتمثل في أموال المنظمة الخاصة أو التدفقات الداخلة أو الأرباح المحتجزة، أما القروض والأسهم والسندات فتمويل خارجي.'
+      },
+      {
+        chapterId: 'ch9',
+        chapterName: 'الفصل التاسع: وظائف منشآت الأعمال',
+        question: 'الفرق بين البيانات والمعلومات هو أن المعلومات عبارة عن:',
+        options: ['بيانات تمت معالجتها بحيث تصبح ذات دلالة ومعنى', 'رموز مجردة من المعنى الظاهري', 'مادة خام غير قابلة للفهم', 'أجهزة وحواسيب لتخزين الملفات'],
+        correct: 0,
+        explanation: 'البيانات هي المادة الخام المجردة من المعنى الظاهري، بينما المعلومات هي بيانات تمت معالجتها لتصبح ذات دلالة ومعنى.'
+      }
+    ];
+
+    // متغيرات حالة الاختبار
+    let currentQuizMode = 'all';
+    let currentQuizTitle = '';
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    // دالة خلط المصفوفة عشوائياً (Fisher-Yates Shuffle)
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // بناء بطاقات الفصول في الصفحة الرئيسية
+    function renderChapters() {
+      const grid = document.getElementById('chapters-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      chapters.forEach((ch) => {
+        const count = questionBank.filter(q => q.chapterId === ch.id).length;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => startQuiz(ch.id);
+        card.className = 'group text-right bg-white hover:bg-slate-50 border border-slate-200 hover:border-brand-teal rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between cursor-pointer';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold text-white bg-gradient-to-l ${ch.color} px-3 py-1 rounded-full">
+                ${ch.number}
+              </span>
+              <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                ${count} أسئلة
+              </span>
+            </div>
+            <h4 class="text-base sm:text-lg font-extrabold text-navy-900 group-hover:text-brand-teal transition mb-1.5">
+              ${ch.title}
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              ${ch.desc}
+            </p>
+          </div>
+          <div class="flex items-center text-xs sm:text-sm font-bold text-brand-blue group-hover:text-brand-teal gap-1">
+            <span>ابدأ اختبار الفصل</span>
+            <svg class="w-4 h-4 rotate-180 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const totalCountEl = document.getElementById('total-questions-count');
+      if (totalCountEl) totalCountEl.textContent = questionBank.length;
+    }
+
+    // إظهار شاشة واحدة وإخفاء الأخريات
+    function showScreen(screenId) {
+      ['home-screen', 'quiz-screen', 'result-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const headerHomeBtn = document.getElementById('header-home-btn');
+      if (screenId === 'home-screen') {
+        headerHomeBtn.classList.add('hidden');
+      } else {
+        headerHomeBtn.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // العودة للصفحة الرئيسية
+    function goHome() {
+      showScreen('home-screen');
+    }
+
+    // بدء الاختبار (شامل أو لفصل محدد)
+    function startQuiz(mode) {
+      currentQuizMode = mode;
+      let selected = [];
+
+      if (mode === 'all') {
+        selected = shuffleArray(questionBank);
+        currentQuizTitle = 'الاختبار الشامل (جميع الفصول)';
+      } else {
+        const ch = chapters.find(c => c.id === mode);
+        selected = shuffleArray(questionBank.filter(q => q.chapterId === mode));
+        currentQuizTitle = ch ? `${ch.number}: ${ch.title}` : 'اختبار الفصل';
+      }
+
+      // خلط ترتيب الخيارات داخل كل سؤال مع تتبع الإجابة الصحيحة
+      activeQuestions = selected.map(q => {
+        const optionsWithFlag = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correct
+        }));
+        return {
+          ...q,
+          shuffledOptions: shuffleArray(optionsWithFlag)
+        };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      answered = false;
+
+      document.getElementById('total-q-num').textContent = activeQuestions.length;
+      document.getElementById('live-correct').textContent = '0';
+
+      showScreen('quiz-screen');
+      renderQuestion();
+    }
+
+    // إعادة الاختبار الحالي
+    function restartCurrentQuiz() {
+      startQuiz(currentQuizMode);
+    }
+
+    // عرض السؤال الحالي
+    function renderQuestion() {
+      answered = false;
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      // تحديث الشريط العلوي والتقدم
+      document.getElementById('quiz-chapter-badge').textContent = q.chapterName;
+      document.getElementById('current-q-num').textContent = currentIndex + 1;
+      const percent = ((currentIndex) / total) * 100;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      // إعادة تشغيل حركة البطاقة
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-fade-up');
+      void card.offsetWidth;
+      card.classList.add('animate-fade-up');
+
+      // نص السؤال
+      document.getElementById('question-text').textContent = q.question;
+
+      // إخفاء الشرح وزر التالي
+      document.getElementById('explanation-box').classList.add('hidden');
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.classList.add('hidden');
+      document.getElementById('next-btn-text').textContent =
+        currentIndex === total - 1 ? 'عرض النتيجة النهائية' : 'السؤال التالي';
+
+      // بناء أزرار الخيارات
+      const labels = ['أ', 'ب', 'ج', 'د'];
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.onclick = () => selectOption(idx);
+        btn.className = 'option-btn w-full text-right p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/70 hover:border-brand-teal hover:bg-teal-50/40 transition-all duration-200 flex items-center gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <span class="option-label w-8 h-8 rounded-xl bg-white border border-slate-200 text-navy-800 font-extrabold text-sm flex items-center justify-center shrink-0">
+            ${labels[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-bold text-navy-900 leading-snug flex-1">${opt.text}</span>
+          <span class="option-status shrink-0"></span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    // عند اختيار إجابة
+    function selectOption(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const q = activeQuestions[currentIndex];
+      const chosen = q.shuffledOptions[selectedIndex];
+      const isRight = chosen.isCorrect;
+
+      if (isRight) {
+        score++;
+        document.getElementById('live-correct').textContent = score;
+      }
+
+      // تحديث شريط التقدم بعد الإجابة
+      const percent = ((currentIndex + 1) / activeQuestions.length) * 100;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      // تلوين الخيارات
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-brand-teal', 'hover:bg-teal-50/40', 'cursor-pointer');
+        btn.classList.add('cursor-default');
+
+        const opt = q.shuffledOptions[idx];
+        const statusEl = btn.querySelector('.option-status');
+        const labelEl = btn.querySelector('.option-label');
+
+        if (opt.isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-slate-50/70');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          labelEl.classList.remove('bg-white', 'text-navy-800', 'border-slate-200');
+          labelEl.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+          statusEl.innerHTML = `<svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+        } else if (idx === selectedIndex && !opt.isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-slate-50/70');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+          labelEl.classList.remove('bg-white', 'text-navy-800', 'border-slate-200');
+          labelEl.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+          statusEl.innerHTML = `<svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // عرض مربع الشرح والتوضيح
+      const expBox = document.getElementById('explanation-box');
+      const expIcon = document.getElementById('explanation-icon');
+      const expTitle = document.getElementById('explanation-title');
+      const expText = document.getElementById('explanation-text');
+
+      expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+      expIcon.classList.remove('bg-emerald-500', 'bg-rose-500', 'text-white');
+
+      if (isRight) {
+        expBox.classList.add('bg-emerald-50', 'border-emerald-200');
+        expIcon.classList.add('bg-emerald-500', 'text-white');
+        expIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+        expTitle.textContent = 'إجابة صحيحة! أحسنت 👏';
+        expTitle.className = 'font-extrabold text-sm sm:text-base mb-1 text-emerald-800';
+      } else {
+        expBox.classList.add('bg-rose-50', 'border-rose-200');
+        expIcon.classList.add('bg-rose-500', 'text-white');
+        expIcon.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+        expTitle.textContent = 'إجابة خاطئة — الشرح / التوضيح:';
+        expTitle.className = 'font-extrabold text-sm sm:text-base mb-1 text-rose-800';
+      }
+
+      expText.textContent = q.explanation;
+
+      // إظهار زر التالي
+      document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    // الانتقال للسؤال التالي أو عرض النتيجة
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // عرض شاشة النتيجة النهائية
+    function showResults() {
+      const total = activeQuestions.length;
+      const wrong = total - score;
+      const percentage = Math.round((score / total) * 100);
+
+      document.getElementById('result-chapter-name').textContent = currentQuizTitle;
+      document.getElementById('result-percentage').textContent = `${percentage}%`;
+      document.getElementById('result-score-text').textContent = `${score} من ${total}`;
+      document.getElementById('stat-correct').textContent = score;
+      document.getElementById('stat-wrong').textContent = wrong;
+
+      // اختيار العبارة التشجيعية ولون الدائرة حسب المستوى
+      const circle = document.getElementById('result-circle');
+      const messageEl = document.getElementById('result-message');
+
+      if (percentage >= 90) {
+        circle.setAttribute('stroke', '#0d9488');
+        messageEl.textContent = 'ممتاز جداً! أداء استثنائي، أنت متمكن من مفاهيم مبادئ إدارة الأعمال وتستحق العلامة الكاملة.';
+      } else if (percentage >= 75) {
+        circle.setAttribute('stroke', '#2563eb');
+        messageEl.textContent = 'جيد جداً! فهمك للمادة رائع وقريب جداً من الإتقان الكامل، مراجعة بسيطة وتصل للـ 100%.';
+      } else if (percentage >= 50) {
+        circle.setAttribute('stroke', '#d97706');
+        messageEl.textContent = 'مستوى جيد! لديك أساس طيب في المادة، لكن يُنصح بمراجعة الفصول التي أخطأت فيها وإعادة المحاولة.';
+      } else {
+        circle.setAttribute('stroke', '#e11d48');
+        messageEl.textContent = 'بداية موفقة للمراجعة! لا تقلق، راجع ملخصات الفصول وحاول مرة أخرى وستتحسن نتيجتك بشكل ملحوظ.';
+      }
+
+      showScreen('result-screen');
+
+      // تحريك المؤشر الدائري
+      const radius = 52;
+      const circumference = 2 * Math.PI * radius; // ~326.73
+      circle.style.strokeDasharray = circumference;
+      circle.style.strokeDashoffset = circumference;
+      setTimeout(() => {
+        const offset = circumference - (percentage / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+      }, 100);
+    }
+
+    // التهيئة عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChapters();
+    });
+  </script>
+</body>
+</html>
